@@ -1,7 +1,13 @@
 from fastapi import FastAPI
+import json
 from pydantic import BaseModel
 
 app = FastAPI()
+
+def load_data():
+    with open("patients.json", "r") as f:
+        data = json.load(f)
+    return data
 
 @app.get("/")
 def index():
@@ -13,10 +19,9 @@ def index():
 def about ():
     return {"data":{"details": "about page"}}
 
-class Blog(BaseModel):
-    title: str
-    body: str
+@app.get("/view")
+def view():
+    data = load_data()
+    return data
 
-@app.post("/blog")
-def create_blog(request: Blog):
-    return {"data": {"title": request.title, "body": request.body}}
+
